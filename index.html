@@ -32,6 +32,20 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 .menu svg path{transition:transform .25s,opacity .25s;transform-origin:12px 12px}
 #topbar.open .menu .l1{transform:translateY(5px) rotate(45deg)}#topbar.open .menu .l2{opacity:0}#topbar.open .menu .l3{transform:translateY(-5px) rotate(-45deg)}
 @media (max-width:640px){#topbar{border-radius:26px!important;padding:8px 8px 8px 20px!important}.menu{display:flex}#filters{display:none!important;width:100%;flex-direction:column;gap:6px!important;padding:6px 4px 8px}#topbar.open #filters{display:flex!important}#filters .pill{width:100%;text-align:left;padding:12px 16px}.photo{aspect-ratio:4/5}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:20px!important}}
+.dots{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 12%,transparent 30%,transparent 70%,rgba(0,0,0,.6) 88%,#000 100%);mask-image:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 12%,transparent 30%,transparent 70%,rgba(0,0,0,.6) 88%,#000 100%);animation:dotdrift 40s linear infinite}
+@keyframes dotdrift{to{background-position:0 -520px}}
+.spot{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(57,255,136,.14),rgba(30,73,226,.12) 35%,transparent 65%);opacity:0;transition:opacity .4s;will-change:transform}
+.rail{position:fixed;top:0;bottom:0;width:44px;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none;font:500 11px Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.rail.l{left:max(12px,calc((100vw - 1280px)/4 - 22px))}.rail.r{right:max(12px,calc((100vw - 1280px)/4 - 22px))}
+.marq{height:62vh;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.marq span{display:block;writing-mode:vertical-rl;white-space:nowrap;animation:marq 38s linear infinite}
+@keyframes marq{to{transform:translateY(-50%)}}
+.marq i{font-style:normal;color:#39FF88;padding:14px 0}
+.prog{width:2px;height:38vh;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}.prog b{display:block;width:100%;height:0;background:linear-gradient(#1E49E2,#39FF88);box-shadow:0 0 12px #1E49E2}
+.vlabel{writing-mode:vertical-rl}
+@media (min-width:1480px){.rail{display:flex}}
+@media (hover:none){.spot{display:none}}
+@media (prefers-reduced-motion:reduce){.dots,.marq span{animation:none}}
 .dim{opacity:.2;filter:blur(1.5px)}
 [hidden]{display:none!important}
 .offgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -46,6 +60,10 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 <div class="blob" style="width: 38vmax; height: 38vmax; left: 18vw; bottom: -18vmax; opacity: .5; animation-delay: -10s"></div>
 <div class="blob" style="width: 22vmax; height: 22vmax; left: 42vw; top: 18vh; opacity: .3; animation-delay: -3s"></div>
 </div>
+<div class="dots" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="rail l" aria-hidden="true"><div class="marq"><span>ServiceNow <i>●</i> GRC <i>●</i> IRM <i>●</i> Flow Designer <i>●</i> UI Builder <i>●</i> Policy &amp; Compliance <i>●</i> Risk <i>●</i> Audit <i>●</i> SecOps <i>●</i> ServiceNow <i>●</i> GRC <i>●</i> IRM <i>●</i> Flow Designer <i>●</i> UI Builder <i>●</i> Policy &amp; Compliance <i>●</i> Risk <i>●</i> Audit <i>●</i> SecOps <i>●</i> </span></div></div>
+<div class="rail r" aria-hidden="true"><span class="vlabel">Scroll</span><div class="prog"><b></b></div><span class="vlabel" id="pct">00%</span><span class="vlabel" style="color:rgba(255,255,255,.28)">19.07°N 72.88°E</span></div>
 <div style="position: relative; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
 
 <header id="topbar" class="glass" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-radius: 999px; padding: 10px 12px 10px 24px">
@@ -303,6 +321,13 @@ var d=document.getElementById('d-'+b.dataset.toggle),open=d.hidden;d.hidden=!ope
 var tb=document.getElementById('topbar'),mb=tb.querySelector('.menu');
 mb.addEventListener('click',function(){var o=tb.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.querySelectorAll('.pill').forEach(function(b){b.addEventListener('click',function(){if(window.innerWidth<=640){tb.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.setAttribute('aria-label','Open menu');}});});
+(function(){var sp=document.querySelector('.spot'),x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,on=false;
+if(matchMedia('(hover:hover)').matches){addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;sp.style.opacity=1;}});
+document.addEventListener('mouseleave',function(){on=false;sp.style.opacity=0;});
+(function loop(){x+=(tx-x)*.12;y+=(ty-y)*.12;sp.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(loop);})();}
+var bar=document.querySelector('.prog b'),pct=document.getElementById('pct');
+function prog(){var h=document.documentElement.scrollHeight-innerHeight,v=h>0?Math.min(1,scrollY/h):0;bar.style.height=(v*100)+'%';pct.textContent=(v*100<10?'0':'')+Math.round(v*100)+'%';}
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();})();
 </script>
 </body>
 </html>
