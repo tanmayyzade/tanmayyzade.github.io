@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#000"/>
+  <g fill="#fff">
+    <!-- t -->
+    <rect x="13" y="13" width="7" height="33" rx="1"/>
+    <rect x="8" y="22" width="17" height="6.5" rx="1"/>
+    <path d="M13 40h7v0.5c0 1.4 1 2.5 2.4 2.5H26v6.5h-4.6C16.8 49.5 13 45.8 13 41.2z"/>
+    <!-- z -->
+    <path d="M28.5 22h19v5.8L37.4 43.5H48v6H28v-5.8L38.1 28H28.5z"/>
+  </g>
+  <!-- green dot -->
+  <circle cx="54" cy="46.2" r="3.6" fill="#39FF88"/>
+</svg>
