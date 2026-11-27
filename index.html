@@ -30,6 +30,8 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 @media (prefers-reduced-motion:reduce){.blob{animation:none}.glass{transition:none}}
 .dim{opacity:.2;filter:blur(1.5px)}
 [hidden]{display:none!important}
+.offgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:1180px){.offgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -254,12 +256,20 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 
 <section class="glass" style="grid-area: off; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px" data-cat="about">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Off the clock</h2>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.9; color: #D6D6DC">
-<li>Vice-captain, college go-kart team</li>
-<li>Ran a campus LAN gaming tournament</li>
-<li>Logging films on <a href="https://letterboxd.com/tanmayzade/">Letterboxd</a></li>
-<li>On repeat: White Ferrari, Frank Ocean</li>
-</ul>
+<div class="offgrid">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #D6D6DC">When I'm not shipping workflows, you'll find me somewhere between a new café and a chessboard.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 8px 13px; border-radius: 999px">Café hopping in Mumbai</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 8px 13px; border-radius: 999px">Bowling nights</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 8px 13px; border-radius: 999px">Chess</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 8px 13px; border-radius: 999px">Gaming</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 8px 13px; border-radius: 999px">Reading</span>
+<a href="https://letterboxd.com/tanmayzade/" style="border: 1px solid rgba(255,255,255,.14); padding: 8px 13px; border-radius: 999px; text-decoration: none; border-color: rgba(57,255,136,.6)">Films on Letterboxd ↗</a>
+</div>
+</div>
+<iframe title="Tanmay's Spotify playlist" src="https://open.spotify.com/embed/playlist/0oWwlJhhamlFwCfOms2rvL" width="100%" height="352" style="border: 0; border-radius: 16px; display: block" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
 </section>
 
 <section id="contact" class="glass" style="grid-area: cta; background: rgba(30,73,226,.85); border-color: rgba(255,255,255,.2); border-radius: 28px; padding: 32px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
