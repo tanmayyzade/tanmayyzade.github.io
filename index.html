@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanmay Zade — ServiceNow Developer</title>
+<meta name="description" content="Tanmay Zade, ServiceNow developer building GRC and IRM platforms. Analyst at KPMG, Mumbai.">
+<meta property="og:title" content="Tanmay Zade — ServiceNow Developer">
+<meta property="og:image" content="images/gallery.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#000000}
+a{color:#FFFFFF}a:hover{color:#39FF88}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-template-areas:"hero hero gal gal" "hero hero stats stats" "exp exp tool soc" "exp exp cert rec" "gh gh gh gh" "res res off off" "cta cta cta cta"}
+.glass{position:relative;overflow:hidden;box-sizing:border-box;background:rgba(6,6,8,.55);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,opacity .35s,filter .35s}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 72%,rgba(255,255,255,.05));pointer-events:none;z-index:1}
+.glass:hover{transform:translateY(-4px);border-color:rgba(30,73,226,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(30,73,226,.25),0 18px 60px rgba(30,73,226,.35)}
+.blob{position:absolute;border-radius:50%;filter:blur(100px);background:#1E49E2;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(60px,-40px) scale(1.15)}}
+.pill.on{background:#39FF88;color:#000000;border-color:#39FF88}
+.pill{background:rgba(0,0,0,.4);color:#FFFFFF;cursor:pointer;border:1px solid rgba(255,255,255,.14);font:500 14px Inter,sans-serif;padding:10px 16px;border-radius:999px;transition:background .25s,color .25s}
+.role{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;width:100%;box-sizing:border-box}
+.chip{display:flex;justify-content:space-between;gap:8px;align-items:center;text-decoration:none;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 14px;font-size:13px;transition:border-color .25s,background .25s}
+.chip:hover{border-color:#39FF88;background:rgba(57,255,136,.06)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ps2{grid-column:span 2}
+.role:focus-visible,.pill:focus-visible,a:focus-visible{outline:2px solid #39FF88;outline-offset:3px;border-radius:12px}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "gal gal" "stats stats" "exp exp" "tool soc" "cert rec" "gh gh" "res res" "off off" "cta cta"}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "gal" "stats" "exp" "tool" "cert" "gh" "res" "rec" "off" "soc" "cta"}.pgrid{grid-template-columns:minmax(0,1fr)}.ps2{grid-column:span 1}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.glass{transition:none}}
+.dim{opacity:.2;filter:blur(1.5px)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div style="position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; background: #000000; min-height: 100vh; box-sizing: border-box; padding: 24px 20px 48px">
+<div aria-hidden="true">
+<div class="blob" style="width: 620px; height: 620px; left: -200px; top: -160px; opacity: .55"></div>
+<div class="blob" style="width: 560px; height: 560px; right: -180px; top: 520px; opacity: .45; animation-delay: -6s"></div>
+<div class="blob" style="width: 520px; height: 520px; left: 20%; top: 1350px; opacity: .45; animation-delay: -10s"></div>
+<div class="blob" style="width: 480px; height: 480px; right: 5%; top: 2150px; opacity: .4; animation-delay: -3s"></div>
+</div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<header class="glass" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-radius: 999px; padding: 10px 12px 10px 24px">
+<a href="#top" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; text-decoration: none">tanmay<span style="color: #39FF88">.</span>zade</a>
+<nav aria-label="Filter tiles" style="display: flex; flex-wrap: wrap; gap: 6px">
+<button class="pill on" type="button" data-filter="all" aria-pressed="true">All</button>
+<button class="pill" type="button" data-filter="work" aria-pressed="false">Work</button>
+<button class="pill" type="button" data-filter="projects" aria-pressed="false">Projects</button>
+<button class="pill" type="button" data-filter="research" aria-pressed="false">Research</button>
+<button class="pill" type="button" data-filter="about" aria-pressed="false">About me</button>
+</nav>
+</header>
+
+<main id="top" class="bento">
+
+<section class="glass" style="grid-area: hero; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px" data-cat="about">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #C8C8CE">
+<span style="width: 10px; height: 10px; border-radius: 50%; background: #39FF88; box-shadow: 0 0 12px #39FF88" aria-hidden="true"></span>
+<span>Mumbai, India · Open to interesting problems</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(48px, 6.5vw, 84px); line-height: 0.95; letter-spacing: -0.04em">Tanmay<br>Zade</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch; color: #D6D6DC">ServiceNow developer building governance, risk and compliance platforms for banks and enterprises. Data nerd at heart.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 500">
+<span style="background: #1E49E2; padding: 8px 14px; border-radius: 999px">GRC &amp; IRM</span>
+<span style="border: 1px solid rgba(255,255,255,.16); padding: 7px 13px; border-radius: 999px">ITSM</span>
+<span style="border: 1px solid rgba(255,255,255,.16); padding: 7px 13px; border-radius: 999px">SecOps</span>
+<span style="border: 1px solid rgba(255,255,255,.16); padding: 7px 13px; border-radius: 999px">Data analytics</span>
+</div>
+</section>
+
+<section class="glass" style="grid-area: gal; border-radius: 28px; min-height: 300px">
+<img src="images/gallery.jpg" alt="Tanmay standing between two framed photographs at a gallery" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; display: block">
+<div style="position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); box-sizing: border-box; z-index: 2; padding: 14px 16px; border-radius: 18px; background: rgba(0,0,0,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #39FF88">Now</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1">Analyst at KPMG</span>
+<span style="font-size: 12px; color: #D6D6DC">Cyber Platforms &amp; Engineering</span>
+</div>
+</section>
+
+<section class="glass" style="grid-area: stats; border-radius: 28px; padding: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: center" data-cat="work">
+<div><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700">2+</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #B4B4BC">years on ServiceNow</p></div>
+<div><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700">500+</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #B4B4BC">users on workflows I built</p></div>
+<div><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700">3</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #B4B4BC">published papers</p></div>
+<div><p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 700">8.91</p><p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #B4B4BC">CGPA, B.E. CSE</p></div>
+</section>
+
+<section id="work" class="glass" style="grid-area: exp; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 20px" data-cat="work">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Experience</h2>
+<span style="font-size: 12px; color: #B4B4BC">Tap a role for details</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.08)">
+<button class="role" type="button" aria-expanded="false" aria-controls="d-kpmg" data-toggle="kpmg">
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px"><strong style="font-size: 17px">KPMG · Analyst</strong><span style="font-size: 13px; color: #B4B4BC">Aug 2026 – now <span class="ic" aria-hidden="true">+</span></span></span>
+<span style="font-size: 14px; line-height: 1.55; color: #D6D6DC">Cyber Platforms &amp; Engineering, Mumbai.</span>
+</button>
+<div id="d-kpmg" hidden>
+<ul style="margin: 4px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #D6D6DC">
+<li>GRC enhancements and custom compliance reports for a major Indian bank.</li>
+<li>Built a Timesheet module from scratch on core ServiceNow.</li>
+<li>SecOps enhancements for a government enablement project.</li>
+</ul>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.08)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px"><strong style="font-size: 17px">Deloitte</strong><span style="font-size: 13px; color: #B4B4BC">Sep 2024 – Aug 2026 · Technology &amp; Transformation</span></div>
+<div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px">
+<div style="display: flex; flex-direction: column; align-items: center" aria-hidden="true">
+<span style="width: 14px; height: 14px; border-radius: 50%; background: #1E49E2; box-shadow: 0 0 12px #1E49E2; margin-top: 4px"></span>
+<span style="flex: 1; width: 2px; background: #1E49E2; margin: 4px 0"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #1E49E2; background: #000000"></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="role" type="button" aria-expanded="true" aria-controls="d-dla" data-toggle="dla">
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px"><strong style="font-size: 16px">Analyst, ServiceNow Developer</strong><span style="font-size: 13px; color: #B4B4BC">Jan 2025 – Aug 2026 <span class="ic" aria-hidden="true">−</span></span></span>
+<span style="font-size: 14px; line-height: 1.55; color: #D6D6DC">Architected regulatory Dissemination and Risk Statement modules in ServiceNow IRM.</span>
+</button>
+<div id="d-dla">
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #D6D6DC">
+<li>4+ Flow Designer workflows automating policy lifecycles for 500+ users, plus Configurable Workspaces.</li>
+<li>Global rollout of Policy Management and Risk Assessment with 10+ multi-level approvals and ACLs.</li>
+<li>Led a team of 5 developers on a private bank's iHelpDesk.</li>
+</ul>
+</div>
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; background: rgba(30,73,226,.3); border: 1px solid #1E49E2; padding: 5px 10px; border-radius: 999px">Converted from intern to full-time · Jan 2025</span>
+<button class="role" type="button" aria-expanded="false" aria-controls="d-dli" data-toggle="dli">
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px"><strong style="font-size: 16px">Intern, ServiceNow Developer</strong><span style="font-size: 13px; color: #B4B4BC">Sep 2024 – Jan 2025 <span class="ic" aria-hidden="true">+</span></span></span>
+<span style="font-size: 14px; line-height: 1.55; color: #D6D6DC">Digitised a private bank's iHelpDesk portal.</span>
+</button>
+<div id="d-dli" hidden>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #D6D6DC">
+<li>Streamlined 300+ backend workflows, lifting ITSM efficiency by 20%.</li>
+<li>Standardised forms and processes across four project phases.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<button class="role" type="button" aria-expanded="false" aria-controls="d-swg" data-toggle="swg">
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px"><strong style="font-size: 17px">Swiggy · Data Analyst Intern</strong><span style="font-size: 13px; color: #B4B4BC">Aug – Sep 2023 <span class="ic" aria-hidden="true">+</span></span></span>
+<span style="font-size: 14px; line-height: 1.55; color: #D6D6DC">Menu and pricing analytics, Mumbai.</span>
+</button>
+<div id="d-swg" hidden>
+<ul style="margin: 4px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #D6D6DC">
+<li>Analysed 15,000+ menu items with Python (Pandas, NumPy) and SQL.</li>
+<li>Built Tableau and Power BI dashboards for pricing decisions.</li>
+<li><a href="https://drive.google.com/file/d/1iHayBn6_qdq-drxN54emzwwUZBz7SJ1_/view?usp=sharing">Internship certificate ↗</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="glass" style="grid-area: tool; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 14px" data-cat="work">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Toolkit</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px">
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">Flow Designer</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">UI Builder</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">Workspaces</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">ACLs</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">JavaScript</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">Python</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">Node.js</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">PostgreSQL</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">SQL</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">Power BI</span>
+<span style="border: 1px solid rgba(255,255,255,.14); padding: 6px 11px; border-radius: 999px">Tableau</span>
+</div>
+</section>
+
+<section id="socials" class="glass" style="grid-area: soc; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Find me</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a class="chip" href="https://github.com/tanmayyzade"><span style="display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#39FF88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"></path></svg>GitHub</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://www.linkedin.com/in/tanmay-zade-1493a8206/"><span style="display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#39FF88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>LinkedIn</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://in.pinterest.com/tanmayyzade/"><span style="display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#39FF88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Pinterest</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://open.spotify.com/user/dirszh8vgkyj3285iu3tult2m"><span style="display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#39FF88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>Spotify</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://letterboxd.com/tanmayzade/" style="grid-column: 1 / -1"><span style="display: flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#39FF88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"></path></svg>Letterboxd</span><span aria-hidden="true">↗</span></a>
+</div>
+</section>
+
+<section class="glass" style="grid-area: cert; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px" data-cat="work">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Certified</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a class="chip" href="https://www.credly.com/badges/151a5001-a9dc-4916-a2d2-9b13357fb72d/public_url"><span>ServiceNow CSA</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://www.credly.com/badges/e532268c-9c4f-4b35-9e85-ed94b28fe53c/public_url"><span>ServiceNow CAD</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://www.credly.com/badges/e6e81970-67d3-48b3-9dc8-26c286dc2a9f/public_url"><span>CIS-Data Foundations</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://coursera.org/share/dc0c234a0bfed43607916bd64cd63f7c"><span>Meta Front-End Development</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://coursera.org/share/867d81938a9272e1b327736ae9a3098c"><span>Google UX Design</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://coursera.org/share/03fff62e68b333cbaf94b468158a6a85"><span>Google Generative AI</span><span aria-hidden="true">↗</span></a>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #B4B4BC">Also: CSA Delta 2026, Agentic AI and Now Assist micro-certs.</p>
+</section>
+
+<section class="glass" style="grid-area: rec; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px" data-cat="about">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Recognition</h2>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #D6D6DC">
+<li><a href="https://drive.google.com/file/d/1IOfiU-Cs32o3IHGLO73JXOck43XGQpwy/view?usp=sharing">President's Bonus Award, 2025 ↗</a></li>
+<li><a href="https://drive.google.com/file/d/1QkiVZNrApt_LNJhcrlsF5GUDs5mxpk5C/view?usp=sharing">Dot of Fame, 2026 ↗</a></li>
+<li>EUREKA! finalist, E-Cell IIT Bombay</li>
+<li>Runner-up, E-Cell GCOEA</li>
+</ul>
+</section>
+
+<section id="projects" class="glass" style="grid-area: gh; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px" data-cat="projects">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Latest builds</h2>
+<a href="https://github.com/tanmayyzade" style="font-size: 14px; font-weight: 500">All repos on GitHub ↗</a>
+</div>
+<div class="pgrid">
+<a class="ps2" href="https://github.com/tanmayyzade/LawyerUp" style="text-decoration: none; border-radius: 20px; padding: 20px; background: rgba(30,73,226,.22); border: 1px solid #1E49E2; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 22px">LawyerUp ↗</strong><span style="font-size: 11px; font-weight: 600; color: #000000; background: #39FF88; padding: 4px 9px; border-radius: 999px">Latest · Nov 2026</span></span>
+<span style="font-size: 14px; line-height: 1.55; color: #D6D6DC">Find a lawyer nearby, compare consultation fees, and book a video, phone or in-person consultation. Full-stack with client, lawyer and admin roles, and 34 API tests.</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px"><span style="border: 1px solid rgba(255,255,255,.2); padding: 4px 9px; border-radius: 999px">Node.js</span><span style="border: 1px solid rgba(255,255,255,.2); padding: 4px 9px; border-radius: 999px">PostgreSQL</span><span style="border: 1px solid rgba(255,255,255,.2); padding: 4px 9px; border-radius: 999px">Docker</span></span>
+</a>
+<a href="https://communitycapital.netlify.app/" style="text-decoration: none; border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 16px">Community Capital ↗</strong>
+<span style="font-size: 13px; line-height: 1.5; color: #D6D6DC">Blockchain crowdfunding with Solidity contracts and a React/Angular front end. Live demo.</span>
+</a>
+<a href="https://github.com/tanmayyzade/Hyreus.in" style="text-decoration: none; border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 16px">Hyreus.in ↗</strong>
+<span style="font-size: 13px; line-height: 1.5; color: #D6D6DC">Co-founded a job platform connecting unorganised workers to work, offline and online.</span>
+</a>
+<a href="https://github.com/tanmayyzade/IndiWood.in" style="text-decoration: none; border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 16px">IndiWood.in ↗</strong>
+<span style="font-size: 13px; line-height: 1.5; color: #D6D6DC">E-commerce site for wooden furniture, designed in Figma and built front to back.</span>
+</a>
+<div style="border-radius: 20px; padding: 20px; border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 8px">
+<strong style="font-size: 16px">Go-kart lane detection</strong>
+<span style="font-size: 13px; line-height: 1.5; color: #D6D6DC">Real-time ML lane detection for the GKDC go-kart championship.</span>
+</div>
+<a class="ps2" href="https://github.com/tanmayyzade" style="text-decoration: none; border-radius: 20px; padding: 20px; border: 1px dashed rgba(57,255,136,.5); display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 15px; line-height: 1.5; color: #D6D6DC">More experiments, side quests and work in progress</span>
+<strong style="font-size: 15px; color: #39FF88; white-space: nowrap">@tanmayyzade ↗</strong>
+</a>
+</div>
+</section>
+
+<section id="research" class="glass" style="grid-area: res; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px" data-cat="research">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Research · IJRASET</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 14px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #1E49E2">01</span><span style="font-size: 15px; line-height: 1.5; color: #D6D6DC"><a href="https://www.ijraset.com/best-journal/bayesian-neural-networks-for-enhanced-predictive-performance-in-regression-problems" style="font-weight: 600">Bayesian Neural Networks for Enhanced Predictive Performance in Regression Problems ↗</a> Showed Bayesian networks beat deep learning on uncertainty for non-linear data.</span></li>
+<li style="display: flex; gap: 14px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #1E49E2">02</span><span style="font-size: 15px; line-height: 1.5; color: #D6D6DC"><a href="https://www.ijraset.com/best-journal/crowdfunding-using-blockchain-995" style="font-weight: 600">Crowdfunding using Blockchain ↗</a> How smart contracts make fundraising transparent and tamper-proof.</span></li>
+<li style="display: flex; gap: 14px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #1E49E2">03</span><span style="font-size: 15px; line-height: 1.5; color: #D6D6DC"><a href="https://doi.org/10.22214/ijraset.2024.63421" style="font-weight: 600">The Future of the Indian EV Market ↗</a> A predictive model across economic, geopolitical and engineering factors.</span></li>
+</ol>
+</section>
+
+<section class="glass" style="grid-area: off; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px" data-cat="about">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Off the clock</h2>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.9; color: #D6D6DC">
+<li>Vice-captain, college go-kart team</li>
+<li>Ran a campus LAN gaming tournament</li>
+<li>Logging films on <a href="https://letterboxd.com/tanmayzade/">Letterboxd</a></li>
+<li>On repeat: White Ferrari, Frank Ocean</li>
+</ul>
+</section>
+
+<section id="contact" class="glass" style="grid-area: cta; background: rgba(30,73,226,.85); border-color: rgba(255,255,255,.2); border-radius: 28px; padding: 32px 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 48px); line-height: 1; letter-spacing: -0.03em">Let's build something.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; font-weight: 500">
+<a href="mailto:tanmayzade2002@gmail.com" style="background: #39FF88; color: #000000; padding: 13px 20px; border-radius: 999px; text-decoration: none">tanmayzade2002@gmail.com</a>
+<a href="https://www.linkedin.com/in/tanmay-zade-1493a8206/" style="background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.35); padding: 12px 18px; border-radius: 999px; text-decoration: none">LinkedIn ↗</a>
+</div>
+</section>
+
+</main>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #B4B4BC; padding: 8px 8px 0">
+<span>© 2026 Tanmay Zade</span>
+<span>Made in Mumbai</span>
+</footer>
+
+</div>
+</div>
+<script>
+document.querySelectorAll('.pill').forEach(function(b){b.addEventListener('click',function(){
+var f=b.dataset.filter;document.querySelectorAll('.pill').forEach(function(p){var on=p===b;p.classList.toggle('on',on);p.setAttribute('aria-pressed',on)});
+document.querySelectorAll('[data-cat]').forEach(function(el){el.classList.toggle('dim',f!=='all'&&el.dataset.cat!==f)});});});
+document.querySelectorAll('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){
+var d=document.getElementById('d-'+b.dataset.toggle),open=d.hidden;d.hidden=!open;b.setAttribute('aria-expanded',open);b.querySelector('.ic').textContent=open?'−':'+';});});
+</script>
+</body>
+</html>
