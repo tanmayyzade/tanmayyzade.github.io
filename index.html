@@ -332,6 +332,10 @@ document.addEventListener('mouseleave',function(){on=false;sp.style.opacity=0;})
 var bar=document.querySelector('.prog b'),pct=document.getElementById('pct');
 function prog(){var h=document.documentElement.scrollHeight-innerHeight,v=h>0?Math.min(1,scrollY/h):0;bar.style.height=(v*100)+'%';pct.textContent=(v*100<10?'0':'')+Math.round(v*100)+'%';}
 addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();})();
+// Easter egg: only visible to people who open DevTools.
+console.log('%c\n ████████╗███████╗\n ╚══██╔══╝╚══███╔╝\n    ██║     ███╔╝\n    ██║    ███╔╝\n    ██║   ███████╗\n    ╚═╝   ╚══════╝','color:#39FF88;font-family:monospace;font-weight:bold;');
+console.log('%cWell, well, well... you opened DevTools. 👀','font-size:16px;font-weight:bold;color:#000;background:#39FF88;padding:6px 10px;border-radius:4px;');
+console.log('%cMost people just scroll. You inspected. That\'s the kind of curiosity I like working with.\nYou found the secret, so say hi: tanmayzade2002@gmail.com, subject "I opened the console" 🕵️','font-size:12px;color:#1E49E2;line-height:1.6;');
 </script>
 </body>
 </html>
