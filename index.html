@@ -54,23 +54,17 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 [hidden]{display:none!important}
 .offgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:1180px){.offgrid{grid-template-columns:minmax(0,1fr)}}
-/* From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/breezy-zebra-94
-   MIT License, Copyright (c) dexter-st
-   Neon liquid button, scoped with nl- prefix and sized to sit beside the email chip */
-.nl-wrap{--rad:999px;--color-wrapper-border:#39FF88;--color-btn-bg:#000;--color-btn-text:#0000;--color-btn-text-shadow:#0000;--color-btn-inset-shadow:#1E49E2;--color-layer-a:#000;--color-layer-b:#1E49E2;--color-layer-c:#39FF88;--color-overlay-text:#fff;--color-overlay-glow:#39FF88;--color-overlay-shadow:#0006;--color-overlay-highlight:#fff4;position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;border:2px solid var(--color-wrapper-border);border-radius:var(--rad);font-family:"Inter",sans-serif;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;background:#000}
-.nl-wrap:focus-visible{outline:2px solid #39FF88;outline-offset:3px}
-.nl-btn{position:relative;z-index:-1;display:block;padding:11px 26px;border-radius:var(--rad);letter-spacing:.15rem;color:var(--color-btn-text);background-color:var(--color-btn-bg);background-size:200% 200%;box-shadow:inset 0 0 10px 9px var(--color-btn-inset-shadow);text-shadow:0 1px 3px var(--color-btn-text-shadow);transition:color .3s ease,text-shadow .3s ease}
-.nl-btn::after{content:"";position:absolute;pointer-events:none;left:0;top:0;width:100%;height:100%;border-radius:var(--rad);background-size:200% 200%;mix-blend-mode:difference;z-index:1}
-.nl-layer{position:absolute;pointer-events:none;left:-160px;width:500%;aspect-ratio:1;background:radial-gradient(ellipse at 65% 180%,var(--color-layer-a),var(--color-layer-b),var(--color-layer-c),var(--color-layer-b),var(--color-layer-a),var(--color-layer-b),var(--color-layer-c),var(--color-layer-b),var(--color-layer-a),var(--color-layer-b),var(--color-layer-a));opacity:.28;animation:nl-rotate 8s linear infinite}
-.nl-text{position:absolute;pointer-events:none;z-index:2;padding:11px 26px;border-radius:var(--rad);letter-spacing:.15rem;color:var(--color-overlay-text);text-shadow:0 0 6px var(--color-overlay-glow),0 1px 2px #000;box-shadow:inset 0 -4px 4px 0 var(--color-overlay-shadow),inset 0 4px 4px 0 var(--color-overlay-highlight);transition:transform .3s ease;animation:nl-opacity 5s ease infinite}
-.nl-wrap:hover .nl-text,.nl-wrap:focus-visible .nl-text{transform:scale(1.1)}
-.nl-wrap:active .nl-text{transform:scale(.95)}
-.nl-wrap:hover .nl-btn,.nl-wrap:active .nl-btn,.nl-wrap:focus-visible .nl-btn{color:#0000;text-shadow:0 0 0 #0000}
-.nl-light{position:absolute;pointer-events:none;z-index:1;border-radius:50px;width:80%;height:1.6rem;background-color:rgba(57,255,136,.18);filter:blur(6px);animation:nl-pulse 3s ease-in-out infinite}
-@keyframes nl-rotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-@keyframes nl-pulse{0%,100%{opacity:1}50%{opacity:.1}}
-@keyframes nl-opacity{0%,100%{opacity:1}50%{opacity:.8}}
-@media (prefers-reduced-motion:reduce){.nl-layer,.nl-light,.nl-text{animation:none}}
+/* Liquid glass Contact me button: frosted fill, rim light, top specular, lift shadow */
+.lg-btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;text-decoration:none;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.08) 55%,rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -8px 14px rgba(0,0,40,.22),inset 0 0 12px rgba(255,255,255,.12),0 10px 26px rgba(0,0,30,.35);text-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .18s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
+.lg-btn::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:1px;height:52%;border-radius:999px 999px 60% 60%/999px 999px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.lg-btn::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.lg-btn .lg-dot{width:7px;height:7px;border-radius:50%;background:#39FF88;box-shadow:0 0 8px #39FF88}
+@media (hover:hover){.lg-btn:hover{color:#fff;transform:translateY(-1px);border-color:rgba(57,255,136,.75);background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.12) 55%,rgba(255,255,255,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -8px 14px rgba(0,0,40,.2),inset 0 0 16px rgba(57,255,136,.18),0 14px 30px rgba(0,0,30,.4),0 0 18px rgba(57,255,136,.25)}.lg-btn:hover::after{transform:translateX(120%)}}
+.lg-btn:active{transform:scale(.97);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -4px 8px rgba(0,0,40,.25),0 3px 10px rgba(0,0,30,.35)}
+.lg-btn:focus-visible{outline:2px solid #39FF88;outline-offset:3px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.lg-btn{background:rgba(20,30,80,.75)}}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.lg-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0b1440;border-color:#fff}}
+@media (prefers-reduced-motion:reduce){.lg-btn,.lg-btn::after{transition:none}.lg-btn:active,.lg-btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -320,7 +314,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 48px); line-height: 1; letter-spacing: -0.03em">Let's build something.</h2>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 500">
 <a href="mailto:tanmayzade2002@gmail.com" style="background: #39FF88; color: #000000; padding: 13px 20px; border-radius: 999px; text-decoration: none">tanmayzade2002@gmail.com</a>
-<a class="nl-wrap" href="mailto:tanmayzade2002@gmail.com?subject=Hey%20Tanmay%2C%20let%27s%20build%20something&amp;body=Hi%20Tanmay%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20chat%20about%3A%0A%0A%0A%0AThanks%2C%0A" aria-label="Contact me by email"><span class="nl-light"></span><span class="nl-layer" style="animation-delay: 0s; animation-duration: 25s"></span><span class="nl-layer" style="animation-delay: 0.15s; animation-duration: 15.9s"></span><span class="nl-layer" style="animation-delay: 0.53s; animation-duration: 26.4s"></span><span class="nl-layer" style="animation-delay: 0.45s; animation-duration: 17.8s"></span><span class="nl-layer" style="animation-delay: 1.6s; animation-duration: 19.2s"></span><span class="nl-layer" style="animation-delay: 1.6s; animation-duration: 29.2s"></span><span class="nl-layer" style="animation-delay: 1.6s; animation-duration: 20.2s"></span><span class="nl-btn">Contact me</span><span class="nl-text" aria-hidden="true">Contact me</span></a>
+<a class="lg-btn" href="mailto:tanmayzade2002@gmail.com?subject=Hey%20Tanmay%2C%20let%27s%20build%20something&amp;body=Hi%20Tanmay%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20chat%20about%3A%0A%0A%0A%0AThanks%2C%0A"><span class="lg-dot" aria-hidden="true"></span>Contact me</a>
 </div>
 </section>
 
