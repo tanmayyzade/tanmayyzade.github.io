@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>document.documentElement.classList.add("off")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tanmay Zade — ServiceNow Developer</title>
@@ -55,48 +54,9 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 [hidden]{display:none!important}
 .offgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:1180px){.offgrid{grid-template-columns:minmax(0,1fr)}}
-/* Power-on intro: black screen with one switch, then card edges flicker on like tubelights */
-#power{display:none}
-html.off #power{display:flex}
-html.off body{overflow:hidden}
-#power{position:fixed;inset:0;z-index:9999;background:#000;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .15s ease}
-#power.gone{opacity:0;pointer-events:none}
-.pwr{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:999px;background:#000;color:#39FF88;border:1.5px solid #39FF88;font:600 15px/1 "Space Grotesk",ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 0 1px rgba(57,255,136,.25),0 0 18px rgba(57,255,136,.35),inset 0 0 12px rgba(57,255,136,.15);text-shadow:0 0 8px rgba(57,255,136,.8);animation:pwr-breathe 2.6s ease-in-out infinite;transition:transform .15s ease}
-.pwr svg{width:20px;height:20px;filter:drop-shadow(0 0 6px rgba(57,255,136,.8))}
-.pwr:hover{transform:scale(1.04)}
-.pwr:active{transform:scale(.96)}
-.pwr:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.pwr-hint{color:rgba(255,255,255,.35);font:500 12px/1.4 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
-@keyframes pwr-breathe{0%,100%{box-shadow:0 0 0 1px rgba(57,255,136,.2),0 0 12px rgba(57,255,136,.25),inset 0 0 10px rgba(57,255,136,.1)}50%{box-shadow:0 0 0 1px rgba(57,255,136,.45),0 0 28px rgba(57,255,136,.55),inset 0 0 16px rgba(57,255,136,.22)}}
-/* Neon edges once the lights are on: green and electric blue tubes, alternating */
-html.lit .glass{--n:57,255,136}
-html.lit main>.glass:nth-child(even){--n:61,123,255}
-html.lit .glass{border-color:rgba(var(--n),.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(var(--n),.35),0 0 14px rgba(var(--n),.45),0 0 42px rgba(var(--n),.18),inset 0 0 14px rgba(var(--n),.12)}
-html.lit .glass:hover{border-color:rgba(var(--n),1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(var(--n),.55),0 0 20px rgba(var(--n),.65),0 0 60px rgba(var(--n),.3),inset 0 0 18px rgba(var(--n),.18)}
-html.booting .glass{animation:tube 1.7s linear both}
-html.booting .blob,html.booting .dots,html.booting .rail,html.booting footer{opacity:0!important}
-.blob,.dots,.rail,footer{transition:opacity 1.2s ease}
-.glass.zap{animation:zap .45s linear}
-@keyframes tube{
-0%{opacity:0;border-color:transparent;box-shadow:none}
-5%{opacity:1;border-color:rgba(var(--n),1);box-shadow:0 0 0 1px rgba(var(--n),.5),0 0 22px rgba(var(--n),.7),inset 0 0 18px rgba(var(--n),.2)}
-9%{opacity:.08;border-color:transparent;box-shadow:none}
-17%{opacity:1;border-color:rgba(var(--n),1);box-shadow:0 0 0 1px rgba(var(--n),.5),0 0 22px rgba(var(--n),.7),inset 0 0 18px rgba(var(--n),.2)}
-21%{opacity:.08;border-color:transparent;box-shadow:none}
-40%{opacity:.08;border-color:transparent;box-shadow:none}
-45%{opacity:1;border-color:rgba(var(--n),1);box-shadow:0 0 0 1px rgba(var(--n),.5),0 0 26px rgba(var(--n),.8),inset 0 0 20px rgba(var(--n),.22)}
-49%{opacity:.55;border-color:rgba(var(--n),.4);box-shadow:0 0 8px rgba(var(--n),.25)}
-55%{opacity:1;border-color:rgba(var(--n),.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(var(--n),.35),0 0 14px rgba(var(--n),.45),0 0 42px rgba(var(--n),.18),inset 0 0 14px rgba(var(--n),.12)}
-100%{opacity:1;border-color:rgba(var(--n),.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(var(--n),.35),0 0 14px rgba(var(--n),.45),0 0 42px rgba(var(--n),.18),inset 0 0 14px rgba(var(--n),.12)}}
-@keyframes zap{0%,100%{border-color:rgba(var(--n),.85)}20%{border-color:rgba(var(--n),.15);box-shadow:none}35%{border-color:rgba(var(--n),.85)}55%{border-color:rgba(var(--n),.2);box-shadow:none}}
-@media (prefers-reduced-motion:reduce){html.booting .glass,.glass.zap,.pwr{animation:none}}
 </style>
 </head>
 <body>
-<div id="power" role="dialog" aria-label="Switch on the site">
-<button class="pwr" type="button" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></svg>Switch on</button>
-<span class="pwr-hint">Lights are off</span>
-</div>
 <div style="position: relative; overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; background: #000000; min-height: 100vh; box-sizing: border-box; padding: 24px 20px 48px">
 <div aria-hidden="true" style="position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0">
 <div class="blob" style="width: 46vmax; height: 46vmax; left: -14vmax; top: -16vmax; opacity: .6"></div>
@@ -376,24 +336,6 @@ addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);p
 console.log('%c\n ████████╗███████╗\n ╚══██╔══╝╚══███╔╝\n    ██║     ███╔╝\n    ██║    ███╔╝\n    ██║   ███████╗\n    ╚═╝   ╚══════╝','color:#39FF88;font-family:monospace;font-weight:bold;');
 console.log('%cWell, well, well... you opened DevTools. 👀','font-size:16px;font-weight:bold;color:#000;background:#39FF88;padding:6px 10px;border-radius:4px;');
 console.log('%cMost people just scroll. You inspected. That\'s the kind of curiosity I like working with.\nYou found the secret, so say hi: tanmayzade2002@gmail.com, subject "I opened the console" 🕵️','font-size:12px;color:#1E49E2;line-height:1.6;');
-// Power-on intro: black screen until the switch is pressed, then tubelight flicker on the cards.
-(function(){var root=document.documentElement,pw=document.getElementById('power');if(!pw)return;
-var still=matchMedia('(prefers-reduced-motion:reduce)').matches,
-others=[].slice.call(document.body.children).filter(function(el){return el!==pw&&el.tagName!=='SCRIPT'});
-others.forEach(function(el){el.inert=true});
-pw.querySelector('.pwr').addEventListener('click',function(){
-var cards=[].slice.call(document.querySelectorAll('.glass'));
-cards.forEach(function(c){c.style.animationDelay=Math.round(Math.random()*320)+'ms'});
-others.forEach(function(el){el.inert=false});
-root.classList.add('lit');if(!still)root.classList.add('booting');
-root.classList.remove('off');pw.classList.add('gone');
-setTimeout(function(){pw.remove();root.classList.remove('booting');cards.forEach(function(c){c.style.animationDelay=''})},still?150:2200);
-if(still)return;
-// Now and then one tube stutters, like a real neon sign.
-(function zap(){setTimeout(function(){var c=cards[Math.floor(Math.random()*cards.length)];
-if(c&&c.getBoundingClientRect().bottom>0&&c.getBoundingClientRect().top<innerHeight){c.classList.add('zap');setTimeout(function(){c.classList.remove('zap')},500)}
-zap()},6000+Math.random()*7000)})();
-});})();
 </script>
 </body>
 </html>
