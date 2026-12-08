@@ -54,20 +54,6 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 [hidden]{display:none!important}
 .offgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:1180px){.offgrid{grid-template-columns:minmax(0,1fr)}}
-/* Liquid glass Contact me button. Technique (SVG turbulence + displacement map on the
-   glass, inset white rim, drop shadow) inspired by polidario/Frontend-Projects liquid-glass-vue */
-.lg-btn{position:relative;display:inline-flex;align-items:center;padding:12px 24px;border-radius:999px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;text-decoration:none;overflow:hidden;isolation:isolate;background:rgba(255,255,255,.06);-webkit-backdrop-filter:brightness(1.1) blur(2px);backdrop-filter:brightness(1.1) blur(2px);backdrop-filter:brightness(1.1) blur(2px) url(#lg-warp);filter:drop-shadow(-4px -6px 18px rgba(0,0,0,.28)) drop-shadow(0 8px 16px rgba(0,0,30,.3));transition:transform .2s ease}
-.lg-fluid{position:absolute;inset:-40%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 18% 30%,rgba(57,255,136,.75),transparent 22%),radial-gradient(circle at 70% 65%,rgba(255,255,255,.55),transparent 18%),radial-gradient(circle at 45% 80%,rgba(57,255,136,.45),transparent 20%),radial-gradient(circle at 85% 20%,rgba(120,160,255,.7),transparent 22%),radial-gradient(circle at 35% 50%,rgba(10,20,80,.8),transparent 30%),linear-gradient(120deg,#0a1a6e,#1E49E2 50%,#0a1a6e);background-size:160% 160%;filter:url(#lg-warp) blur(1.5px);opacity:.6;animation:lg-flow 10s ease-in-out infinite alternate;transition:opacity .3s ease}
-.lg-btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;box-shadow:inset 6px 6px 0 -6px rgba(255,255,255,.75),inset 0 0 8px 1px rgba(255,255,255,.7);transition:box-shadow .3s ease}
-.lg-btn::after{content:"";position:absolute;left:10%;right:10%;top:2px;height:50%;z-index:-1;border-radius:999px 999px 50% 50%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 90%)}
-.lg-label{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-.lg-dot{width:7px;height:7px;border-radius:50%;background:#39FF88;box-shadow:0 0 8px #39FF88}
-@keyframes lg-flow{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:30% 100%}}
-@media (hover:hover){.lg-btn:hover{color:#fff;transform:translateY(-1px)}.lg-btn:hover .lg-fluid{opacity:.85;animation-duration:4s}.lg-btn:hover::before{box-shadow:inset 6px 6px 0 -6px rgba(255,255,255,.9),inset 0 0 10px 1px rgba(57,255,136,.85)}}
-.lg-btn:active{transform:scale(.96)}
-.lg-btn:focus-visible{outline:2px solid #39FF88;outline-offset:3px}
-@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.lg-btn{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0b1440}.lg-fluid{display:none}}
-@media (prefers-reduced-motion:reduce){.lg-fluid{animation:none}.lg-btn{transition:none}.lg-btn:active,.lg-btn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -96,7 +82,6 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 </nav>
 </header>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lg-warp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="turbulence" baseFrequency="0.018 0.045" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <main id="top" class="bento">
 
 <section class="glass" style="grid-area: hero; border-radius: 28px; padding: 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px" data-cat="about">
@@ -318,7 +303,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 48px); line-height: 1; letter-spacing: -0.03em">Let's build something.</h2>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 500">
 <a href="mailto:tanmayzade2002@gmail.com" style="background: #39FF88; color: #000000; padding: 13px 20px; border-radius: 999px; text-decoration: none">tanmayzade2002@gmail.com</a>
-<a class="lg-btn" href="mailto:tanmayzade2002@gmail.com?subject=Hey%20Tanmay%2C%20let%27s%20build%20something&amp;body=Hi%20Tanmay%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20chat%20about%3A%0A%0A%0A%0AThanks%2C%0A"><span class="lg-fluid" aria-hidden="true"></span><span class="lg-label"><span class="lg-dot" aria-hidden="true"></span>Contact me</span></a>
+<a href="mailto:tanmayzade2002@gmail.com?subject=Hey%20Tanmay%2C%20let%27s%20build%20something&amp;body=Hi%20Tanmay%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20chat%20about%3A%0A%0A%0A%0AThanks%2C%0A" style="background: #39FF88; color: #000000; padding: 13px 20px; border-radius: 999px; text-decoration: none">Contact me</a>
 </div>
 </section>
 
