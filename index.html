@@ -42,6 +42,16 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 .pixel-trail{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .3s}
 .pixel-trail i{position:absolute;left:0;top:0;width:10px;height:10px;display:block;transform:translate(-100px,-100px);will-change:transform}
 .pixel-trail i:nth-child(1){background:#D45AA5}.pixel-trail i:nth-child(2){background:#2468E8}.pixel-trail i:nth-child(3){background:#27A36F}.pixel-trail i:nth-child(4){background:#9676E8}.pixel-trail i:nth-child(5){background:#F05A55}.pixel-trail i:nth-child(6){background:#D45AA5}
+.pacman-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.24}
+.pacman-run{position:absolute;left:-180px;top:24%;display:flex;align-items:center;gap:18px;animation:pac-run 24s linear infinite}
+.pac-dot{width:7px;height:7px;background:#39FF88;box-shadow:18px 0 #1E49E2,36px 0 #D45AA5,54px 0 #9676E8;flex:0 0 auto}
+.pacman{position:relative;width:34px;height:34px;background:#F7E600;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 61%,44% 50%,0 39%);animation:pac-chomp .28s steps(2,end) infinite;flex:0 0 auto}
+.ghost{position:relative;width:30px;height:30px;background:var(--ghost);clip-path:polygon(0 100%,0 30%,14% 30%,14% 15%,30% 15%,30% 0,70% 0,70% 15%,86% 15%,86% 30%,100% 30%,100% 100%,82% 100%,72% 88%,60% 100%,48% 88%,36% 100%,24% 88%,12% 100%);flex:0 0 auto}
+.ghost::before,.ghost::after{content:"";position:absolute;top:9px;width:5px;height:5px;background:#FFFFFF;box-shadow:0 0 0 2px #111}
+.ghost::before{left:8px}.ghost::after{right:8px}
+@keyframes pac-run{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 360px))}}
+@keyframes pac-chomp{0%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 61%,44% 50%,0 39%)}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 50%,0 50%,0 50%)}}
+.ghost.pink{--ghost:#D45AA5}.ghost.blue{--ghost:#2468E8}.ghost.green{--ghost:#27A36F}
 .glass.pixel-hover{background:var(--pixel-fill,rgba(6,6,8,.78));border-color:var(--pixel-edge,#39FF88);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),4px 4px 0 var(--pixel-edge,#39FF88)}
 .glass.pixel-hover a,.glass.pixel-hover p,.glass.pixel-hover span,.glass.pixel-hover strong,.glass.pixel-hover h1,.glass.pixel-hover h2,.glass.pixel-hover li{ text-shadow:1px 1px 0 rgba(0,0,0,.16)}
 .rail{position:fixed;top:0;bottom:0;width:44px;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none;font:500 11px Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.4)}
@@ -67,6 +77,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 .pill.on{box-shadow:4px 4px 0 #1E49E2}
 .chip:hover{box-shadow:3px 3px 0 rgba(57,255,136,.4)}
 @media (prefers-reduced-motion:reduce){.spot{display:none}.glass::after{display:none}}
+@media (prefers-reduced-motion:reduce){.pacman-run{animation:none;transform:translateX(45vw)}}
 </style>
 </head>
 <body>
@@ -78,6 +89,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 <div class="blob" style="width: 22vmax; height: 22vmax; left: 42vw; top: 18vh; opacity: .3; animation-delay: -3s"></div>
 </div>
 <div class="dots" aria-hidden="true"></div>
+<div class="pacman-scene" aria-hidden="true"><div class="pacman-run"><span class="pacman"></span><span class="pac-dot"></span><span class="ghost pink"></span><span class="ghost blue"></span><span class="ghost green"></span></div></div>
 <div class="spot" aria-hidden="true"></div>
 <div class="pixel-trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="rail l" aria-hidden="true"><div class="marq"><span>ServiceNow <i>●</i> GRC <i>●</i> IRM <i>●</i> Flow Designer <i>●</i> UI Builder <i>●</i> Policy &amp; Compliance <i>●</i> Risk <i>●</i> Audit <i>●</i> SecOps <i>●</i> ServiceNow <i>●</i> GRC <i>●</i> IRM <i>●</i> Flow Designer <i>●</i> UI Builder <i>●</i> Policy &amp; Compliance <i>●</i> Risk <i>●</i> Audit <i>●</i> SecOps <i>●</i> </span></div></div>
