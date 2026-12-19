@@ -74,7 +74,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
   height:clamp(150px,30vw,480px);
   object-fit:cover;
   mix-blend-mode:screen;
-  mask-image:linear-gradient(to bottom,transparent,#000 38%);
+  mask-image:linear-gradient(to bottom,transparent 2%,rgba(0,0,0,.04) 18%,rgba(0,0,0,.18) 36%,rgba(0,0,0,.48) 56%,rgba(0,0,0,.82) 77%,#000 96%);
 }
 </style>
 </head>
@@ -338,7 +338,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 </footer>
 </div>
 </div>
-<video class="shoreline" width="960" height="320" muted loop playsinline preload="none" poster="images/ascii-shore.jpg" aria-hidden="true"></video>
+<video class="shoreline" width="3840" height="1280" muted loop playsinline preload="none" poster="images/ascii-shore-4k.webp" aria-hidden="true"></video>
 <script>
 {
   const shore = document.querySelector('.shoreline');
@@ -346,7 +346,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
   let visible = false;
   function syncShore() {
     if (visible && !document.hidden && !reduced.matches) {
-      if (!shore.hasAttribute('src')) shore.src = 'images/ascii-shore.mp4';
+      if (!shore.hasAttribute('src')) shore.src = 'images/ascii-shore-4k.mp4';
       shore.play().catch(() => {});
     } else {
       shore.pause();
