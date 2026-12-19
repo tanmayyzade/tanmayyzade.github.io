@@ -67,6 +67,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 .pill.on{box-shadow:4px 4px 0 #1E49E2}
 .chip:hover{box-shadow:3px 3px 0 rgba(57,255,136,.4)}
 @media (prefers-reduced-motion:reduce){.spot{display:none}.glass::after{display:none}}
+.shoreline{display:block;width:100%;height:auto;margin-top:clamp(48px,8vw,104px);mix-blend-mode:screen;mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
 </style>
 </head>
 <body>
@@ -327,6 +328,28 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 <span>© 2026 Tanmay Zade</span>
 <span>Made in Mumbai · Icons by <a href="https://icons8.com">Icons8</a></span>
 </footer>
+<video class="shoreline" width="960" height="320" muted loop playsinline preload="none" poster="images/ascii-shore.jpg" aria-hidden="true"></video>
+<script>
+{
+  const shore = document.querySelector('.shoreline');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  function syncShore() {
+    if (visible && !document.hidden && !reduced.matches) {
+      if (!shore.hasAttribute('src')) shore.src = 'images/ascii-shore.mp4';
+      shore.play().catch(() => {});
+    } else {
+      shore.pause();
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncShore();
+  }).observe(shore);
+  reduced.addEventListener('change', syncShore);
+  document.addEventListener('visibilitychange', syncShore);
+}
+</script>
 
 </div>
 </div>
