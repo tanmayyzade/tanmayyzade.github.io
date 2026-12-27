@@ -76,6 +76,13 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
   mix-blend-mode:screen;
   mask-image:linear-gradient(to bottom,transparent 2%,rgba(0,0,0,.04) 18%,rgba(0,0,0,.18) 36%,rgba(0,0,0,.48) 56%,rgba(0,0,0,.82) 77%,#000 96%);
 }
+#snow-toggle{background:#101012;color:white;border:1px solid #666;padding:9px 14px;font:inherit;cursor:pointer}
+#snow-toggle[aria-pressed=true]{color:#121212;background:#bceaff}
+#season-effects{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+#season-effects i{position:absolute;top:-16px;animation:season-fall var(--time) linear var(--delay) var(--loops) both}
+@keyframes season-fall{to{transform:translate(var(--drift),calc(100vh + 40px)) rotate(var(--turn))}}
+#new-year{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:6;background:#161619;color:#fff;border:1px solid #39ff88;padding:12px 18px;font:600 1rem system-ui;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#season-effects i{animation:none;top:var(--still)}}
 </style>
 </head>
 <body>
@@ -103,6 +110,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 <button class="pill" type="button" data-filter="research" aria-pressed="false">Research</button>
 <button class="pill" type="button" data-filter="about" aria-pressed="false">About me</button>
 </nav>
+<button id="snow-toggle" type="button" hidden aria-pressed="false">❄ Snow</button>
 </header>
 
 <main id="top" class="bento">
@@ -384,5 +392,8 @@ console.log('%c\n ████████╗███████╗\n ╚═�
 console.log('%cWell, well, well... you opened DevTools. 👀','font-size:16px;font-weight:bold;color:#000;background:#39FF88;padding:6px 10px;border-radius:4px;');
 console.log('%cMost people just scroll. You inspected. That\'s the kind of curiosity I like working with.\nYou found the secret, so say hi: tanmayzade2002@gmail.com, subject "I opened the console" 🕵️','font-size:12px;color:#1E49E2;line-height:1.6;');
 </script>
+<div id="season-effects" aria-hidden="true"></div>
+<div id="new-year" role="status" hidden>Happy New Year!</div>
+<script src="season.js"></script>
 </body>
 </html>
