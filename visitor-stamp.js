@@ -4,7 +4,6 @@
   const download = document.getElementById('save-stamp');
   const canvas = document.getElementById('visitor-stamp');
   const nameField = document.getElementById('stamp-name');
-  const backgroundField = document.getElementById('stamp-background');
   const scenes = [
     { title: 'KYOTO TORII', colors: ['#894033', '#512b2c', '#192d29'] },
     { title: 'CHERRY BLOSSOM', colors: ['#855161', '#503348', '#25223c'] },
@@ -216,9 +215,11 @@
         const i = (y * print.width + x) * 4;
         const light = 0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2];
         const dark = !outside && qrModules[row][col] === '1';
-        // Move toward ink or paper only as far as needed for scanning.
-        const shade = dark ? Math.min(1, 79 / Math.max(1, light))
-          : Math.min(1, 61 / Math.max(1, 255 - light));
+        // Let both QR tones follow the local scene brightness so silhouettes carry through.
+        const ink = 23 + 0.50 * light;
+        const paper = 119 + 0.50 * light;
+        const shade = dark ? Math.min(1, ink / Math.max(1, light))
+          : Math.min(1, (255 - paper) / Math.max(1, 255 - light));
         for (let channel = i; channel < i + 3; channel++) {
           rgba[channel] = dark ? rgba[channel] * shade : 255 - (255 - rgba[channel]) * shade;
         }
@@ -255,22 +256,17 @@
     gradient.addColorStop(1, colors[2]);
     ctx.fillStyle = gradient;
     ctx.fillRect(32, 32, 656, 416);
-    if (backgroundField.value === 'dusk') {
-      ctx.fillStyle = 'rgba(9, 11, 23, 0.42)';
-      ctx.fillRect(32, 32, 656, 416);
-    }
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = grain;
     ctx.fillRect(32, 32, 656, 416);
 
     landscape ??= makeLandscape(scene, random);
-    ctx.drawImage(landscape, 56, 64, 320, 320);
+    ctx.drawImage(landscape, 56, 80, 320, 320);
     drawLogo(ctx, 408, 64);
 
     ctx.fillStyle = paper;
     ctx.font = 'bold 16px monospace';
     ctx.fillText('VISITOR STAMP', 470, 94);
-    ctx.fillText('SCAN THE ART TO VISIT', 56, 416);
     ctx.fillText(title, 408, 380);
     ctx.font = 'bold 42px monospace';
     ctx.fillText(serial, 406, 249, 252);
@@ -304,9 +300,6 @@
     download.focus();
   });
   nameField.addEventListener('input', () => {
-    if (!canvas.hidden) drawStamp();
-  });
-  backgroundField.addEventListener('change', () => {
     if (!canvas.hidden) drawStamp();
   });
   download.addEventListener('click', () => {
