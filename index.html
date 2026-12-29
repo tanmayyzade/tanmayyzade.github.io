@@ -72,6 +72,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 .stamp-section p{color:#ccc;line-height:1.5}
 .stamp-section button,.stamp-section a{display:inline-block;padding:12px 18px;font:600 14px Inter,sans-serif;border:1px solid #39ff88;background:#39ff88;color:#09090c;cursor:pointer;text-decoration:none}
 .stamp-controls{flex:1 1 295px;min-width:0}
+.stamp-share,.stamp-note{display:block;margin-bottom:12px;color:#ccc;font:400 13px/1.5 Inter,sans-serif}
 .stamp-fields{margin:0 0 18px;max-width:260px}
 .stamp-fields label{display:grid;gap:6px;color:#ddd;font:600 13px Inter,sans-serif}
 .stamp-fields input{box-sizing:border-box;min-width:0;width:100%;padding:10px;border:1px solid #474750;background:#131317;color:#fff;font:inherit;color-scheme:dark}
@@ -345,11 +346,13 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
   <div class="stamp-controls">
     <h2 id="stamp-title">Visitor stamp</h2>
     <p id="visitor-count" role="status">Checking your visitor number…</p>
+    <small class="stamp-note">Visits and stamp downloads are logged by visitor number.</small>
     <div class="stamp-fields">
       <label for="stamp-name">Name (optional)
         <input id="stamp-name" type="text" maxlength="32" autocomplete="off" placeholder="Your name">
       </label>
     </div>
+    <label class="stamp-share" hidden><input type="checkbox" id="share-stamp-name"> Share my stamp name with Tanmay when I download</label>
     <button type="button" id="make-stamp" disabled>Generate my stamp</button>
     <button type="button" id="save-stamp" hidden>Download PNG ↓</button>
   </div>
@@ -362,7 +365,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 </footer>
 </div>
 </div>
-<script src="visitor-stamp.js?v=art-print-3"></script>
+<script src="visitor-stamp.js?v=stamp-activity-1"></script>
 
 <script>
 document.querySelectorAll('.pill').forEach(function(b){b.addEventListener('click',function(){
