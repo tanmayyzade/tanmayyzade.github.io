@@ -21,38 +21,6 @@
     '#5676d6', '#a8181a', '#a6686a',
     '#0b4c7a', '#dfe623', '#a910a1'
   ];
-  // Static QR for https://tanmayyzade.github.io/ (version 3, error correction M).
-  const qrModules = [
-    '11111110001011001001001111111',
-    '10000010110110111111101000001',
-    '10111010010101101010101011101',
-    '10111010011011110010001011101',
-    '10111010100100100111001011101',
-    '10000010011101000101101000001',
-    '11111110101010101010101111111',
-    '00000000010001101100100000000',
-    '10101010011100110100100010010',
-    '11101100101010110110111001001',
-    '01110111100111000000101110111',
-    '00010000110010010110100010010',
-    '01101110000110001101111001011',
-    '11000100001011011100001001001',
-    '10010010100000111110000001011',
-    '10100100000101101101100011010',
-    '11101111000100110110111001011',
-    '01011100100000110000101001101',
-    '10101111110101000100100110011',
-    '01110101110010010101100101010',
-    '10101111110110001100111110000',
-    '00000000101111011001100010111',
-    '11111110001000111011101011011',
-    '10000010001011101110100011011',
-    '10111010100100111100111110010',
-    '10111010011110110000000110100',
-    '10111010100111100100110111001',
-    '10000010000010101111111100010',
-    '11111110110000111111100111011'
-  ];
   const storageKey = 'tz.portfolio.japan-stamps-01';
   let number;
   let busy = false;
@@ -299,13 +267,13 @@
 
   function makeGrain(ctx) {
     const tile = document.createElement('canvas');
-    tile.width = tile.height = 128;
+    tile.width = tile.height = 256;
     const brush = tile.getContext('2d');
     const pixels = brush.createImageData(tile.width, tile.height);
     for (let i = 0; i < pixels.data.length; i += 4) {
       const tone = Math.random() < 0.5 ? 0 : 255;
       pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = tone;
-      pixels.data[i + 3] = Math.floor(Math.random() * 24);
+      pixels.data[i + 3] = Math.floor(Math.random() * 53);
     }
     brush.putImageData(pixels, 0, 0);
     return ctx.createPattern(tile, 'repeat');
@@ -320,38 +288,26 @@
     });
   }
 
-  function printLandscape(plate) {
-    // Render the whole illustration in two tonal ranges. Each QR cell uses
-    // the underlying pixel colors, including across the three finder marks.
-    const size = 640;
-    const cell = 14;
-    const margin = (size - qrModules.length * cell) / 2;
-    const print = document.createElement('canvas');
-    print.width = print.height = size;
-    const brush = print.getContext('2d');
-    brush.imageSmoothingEnabled = false;
-    brush.drawImage(plate, 0, 0, size, size);
-    const image = brush.getImageData(0, 0, size, size);
-    const pixels = image.data;
-    for (let y = 0; y < size; y++) {
-      const row = Math.floor((y - margin) / cell);
-      for (let x = 0; x < size; x++) {
-        const col = Math.floor((x - margin) / cell);
-        const dark = qrModules[row]?.[col] === '1';
-        const i = (y * size + x) * 4;
-        const light = 0.22 * pixels[i] + 0.70 * pixels[i + 1] + 0.08 * pixels[i + 2];
-        // Reserve brightness for scanning and preserve the hue of the source pixel.
-        const target = light * 0.21 + (dark ? 53 : 165);
-        const low = Math.min(pixels[i], pixels[i + 1], pixels[i + 2]);
-        const high = Math.max(pixels[i], pixels[i + 1], pixels[i + 2]);
-        const saturation = Math.min(1.45, target / (light - low || 1), (255 - target) / (high - light || 1));
-        for (let c = i; c < i + 3; c++) {
-          pixels[c] = target + (pixels[c] - light) * saturation;
+  function postalMark(ctx, paper) {
+    ctx.save();
+    ctx.fillStyle = paper;
+    ctx.strokeStyle = paper;
+    ctx.globalAlpha = 0.82;
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 18px "Courier New", monospace';
+    ctx.letterSpacing = '2px';
+    ctx.fillText('tanmayyzade.github.io', 360, 421);
+    ctx.lineWidth = 1.4;
+    for (const start of [60, 510]) {
+      for (const y of [406, 414, 422]) {
+        ctx.beginPath();
+        for (let x = 0; x <= 150; x++) {
+          ctx.lineTo(start + x, y + 3 * Math.sin(x * Math.PI / 30));
         }
+        ctx.stroke();
       }
     }
-    brush.putImageData(image, 0, 0);
-    return print;
+    ctx.restore();
   }
 
   const ctx = canvas.getContext('2d');
@@ -375,9 +331,10 @@
     ctx.fillStyle = paper;
     ctx.fillRect(0, 0, 720, 480);
 
-    const gradient = ctx.createLinearGradient(32, 32, 688, 448);
-    gradient.addColorStop(0, colors[0]);
-    gradient.addColorStop(0.56, colors[1]);
+    const gradient = ctx.createLinearGradient(74, 0, 570, 485);
+    gradient.addColorStop(0, '#e9b575');
+    gradient.addColorStop(0.32, colors[0]);
+    gradient.addColorStop(0.69, colors[1]);
     gradient.addColorStop(1, colors[2]);
     ctx.fillStyle = gradient;
     ctx.fillRect(32, 32, 656, 416);
@@ -385,20 +342,27 @@
     ctx.fillStyle = grain;
     ctx.fillRect(32, 32, 656, 416);
 
-    landscape ??= printLandscape(makeLandscape(scene, random));
-    ctx.drawImage(landscape, 57, 80, 320, 320);
-    drawLogo(ctx, 408, 64);
+    landscape ??= makeLandscape(scene, random);
+    ctx.fillStyle = paper;
+    ctx.fillRect(57, 57, 326, 326);
+    ctx.drawImage(landscape, 60, 60, 320, 320);
+    drawLogo(ctx, 407, 57);
 
     ctx.fillStyle = paper;
-    ctx.font = 'bold 16px monospace';
-    ctx.fillText('VISITOR STAMP', 470, 94);
-    ctx.fillText(title, 408, 380);
-    ctx.font = 'bold 42px monospace';
-    ctx.fillText(serial, 406, 249, 252);
-    ctx.font = '500 21px system-ui, sans-serif';
-    ctx.fillText(name, 408, 284, 252);
-    ctx.fillStyle = 'rgba(241, 237, 220, 0.45)';
-    ctx.fillRect(408, 334, 252, 1);
+    ctx.font = 'bold 17px monospace';
+    ctx.fillText('VISITOR STAMP', 470, 88);
+    ctx.fillRect(407, 124, 254, 1);
+    const japanese = ['鳥居', '桜', '富士山', '盆栽', '三重塔', '竹林', '提灯', '錦鯉', '波', '狐面'];
+    ctx.font = 'bold 33px "Hiragino Mincho ProN", serif';
+    ctx.fillText(japanese[scene], 406, 173);
+    ctx.font = 'bold 17px monospace';
+    ctx.fillText(title, 408, 205);
+    ctx.font = 'bold 45px "Courier New", monospace';
+    ctx.fillText(serial, 405, name ? 301 : 324, 254);
+    ctx.font = 'italic 26px Georgia, serif';
+    ctx.fillText(name, 408, 349, 252);
+    ctx.fillRect(407, 382, 254, 1);
+    postalMark(ctx, paper);
 
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = '#000';
