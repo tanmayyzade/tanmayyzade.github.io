@@ -8,7 +8,10 @@
     { title: 'KYOTO TORII', colors: ['#894033', '#512b2c', '#192d29'] },
     { title: 'CHERRY BLOSSOM', colors: ['#855161', '#503348', '#25223c'] },
     { title: 'MOUNT FUJI', colors: ['#3d6c77', '#35496a', '#20243e'] },
-    { title: 'BONSAI', colors: ['#54613d', '#303e31', '#202b28'] }
+    { title: 'BONSAI', colors: ['#54613d', '#303e31', '#202b28'] },
+    { title: 'PAGODA AT DUSK', colors: ['#874932', '#59343a', '#29293c'] },
+    { title: 'BAMBOO GROVE', colors: ['#527965', '#344d42', '#202e2d'] },
+    { title: 'LANTERN FESTIVAL', colors: ['#85523f', '#543645', '#29253d'] }
   ];
   const logoPixels = [
     '#0b7a53', '#5fc19f', '#0b3d7a',
@@ -114,8 +117,8 @@
       for (let i = 0; i <= steps; i++) rect(x + (ex-x)*i/steps, y + (ey-y)*i/steps, width, width, color);
     }
     const jade = '#315b53', pine = '#213e42', bark = '#503e40';
-    rect(0, 0, 64, 64, ['#f1ceb0','#efd7ca','#c1d8dc','#e5d8ba'][scene]);
-    oval(43 + Math.floor(random()*12), 10 + Math.floor(random()*7), 6, 6, '#dc755c');
+    rect(0, 0, 64, 64, ['#f1ceb0','#efd7ca','#c1d8dc','#e5d8ba','#efb992','#d8e2bb','#efc3a2'][scene]);
+    oval(10 + Math.floor(random()*12), 10 + Math.floor(random()*7), 6, 6, '#dc755c');
     for (let x = 0; x < 64; x++) {
       const ridge = 39 + 4*Math.sin(x/11) + 3*Math.cos(x/7);
       rect(x, ridge, 1, 64, '#94aaa0');
@@ -145,7 +148,7 @@
       }
       for(let i=0;i<14;i++) rect(random()*64,30+random()*28,2,1,'#f8b8c2');
     } else if (scene === 2) {
-      const peak = 25 + Math.floor(random()*12);
+      const peak = 17 + Math.floor(random()*12);
       for (let y=16; y<=49; y++) {
         const depth=y-16, radius=3+depth*.66+depth*depth*.015;
         rect(peak-radius,y,2*radius+1,1,'#536a84');
@@ -154,7 +157,7 @@
           if(depth < 8+2*Math.cos(dx*1.1)+dx*.13) rect(peak+dx,y,1,1,'#fff2dc');
         }
       }
-    } else {
+    } else if (scene === 3) {
       branch(28,48,36,39,5,bark); branch(36,39,28,29,4,bark); branch(29,29,35,18,3,bark);
       for (const [x,y,ex,ey,r] of [[31,34,16,30,12],[36,39,47,33,10],[30,27,42,22,10],[34,21,30,15,9]]) {
         branch(x,y,ex,ey,2,bark); oval(ex,ey-2,r,4,pine); oval(ex-2,ey-4,r-2,3,jade);
@@ -163,7 +166,44 @@
       oval(31,48,14,2,jade); rect(14,49,34,3,'#a75744'); rect(17,52,28,5,'#804637');
       rect(19,57,4,2,bark); rect(39,57,4,2,bark);
     }
-    return encodeLandscape(plate);
+    if (scene === 4) {
+      oval(20, 57, 35, 12, '#53504c');
+      rect(23, 13, 1, 8, '#703c39');
+      for (const [y, w] of [[21, 18], [31, 24], [41, 32]]) {
+        rect(24 - w / 4, y + 4, w / 2, 8, '#b35743');
+        rect(22, y + 6, 4, 5, '#ffe0a6');
+        for (let x = -w / 2; x < w / 2; x++) {
+          rect(24 + x, y + Math.round(3 - 3 * (2 * x / w) ** 2), 1, 3, pine);
+        }
+      }
+    } else if (scene === 5) {
+      for (const [x, lean] of [[6, 9], [17, -3], [27, 5], [39, -8]]) {
+        branch(x, 63, x + lean, 4, 3, pine);
+        for (const y of [18, 31, 44, 56]) {
+          const stem = Math.round(x + lean * (63 - y) / 59);
+          rect(stem - 1, y, 5, 1, '#91ae76');
+          const side = y % 2 ? -1 : 1;
+          branch(stem, y, stem + 10 * side, y - 7, 1, jade);
+          for (const [dx, dy] of [[5, 9], [10, 5], [13, 3]]) {
+            oval(stem + dx * side, y - dy, 4, 1, jade);
+          }
+        }
+      }
+    } else if (scene === 6) {
+      branch(0, 7, 38, 17, 1, bark);
+      for (const [x, y, width] of [[9, 13, 5], [21, 16, 8], [33, 18, 6]]) {
+        rect(x, y - 4, 1, 6, bark);
+        oval(x, y + 10, width, 9, '#b63e38');
+        oval(x - 1, y + 10, width - 2, 8, '#f38a51');
+        for (const offset of [5, 9, 13, 17]) {
+          rect(x - width + 2, y + offset, 2 * width - 3, 1, '#ffd491');
+        }
+        rect(x - 2, y + 1, 5, 2, pine);
+        rect(x - 2, y + 18, 5, 2, pine);
+        rect(x, y + 20, 1, 5, '#aa493e');
+      }
+    }
+    return plate;
   }
 
   function makeGrain(ctx) {
@@ -189,44 +229,28 @@
     });
   }
 
-  function encodeLandscape(plate) {
-    // Preserve the scene's outlines between module centers. Finders, timing
-    // lines and the alignment mark need their full geometry for recognition.
+  function blendQR(ctx, x, y) {
+    // Keep the subject clear. Tint a small area of sky using its existing
+    // colors, including a quiet margin that follows the same palette.
+    const module = 4;
     const margin = 4;
-    const cell = 8;
-    const modules = qrModules.length;
-    const print = document.createElement('canvas');
-    print.width = print.height = (modules + 2 * margin) * cell;
-    const brush = print.getContext('2d');
-    brush.imageSmoothingEnabled = false;
-    brush.drawImage(plate, 0, 0, print.width, print.height);
-    const image = brush.getImageData(0, 0, print.width, print.height);
-    const rgba = image.data;
-    for (let y = 0; y < print.height; y++) {
-      const row = Math.floor(y / cell) - margin;
-      for (let x = 0; x < print.width; x++) {
-        const col = Math.floor(x / cell) - margin;
-        const outside = row < 0 || col < 0 || row >= modules || col >= modules;
-        const solid = outside || (row < 8 && (col < 8 || col >= modules - 8))
-          || (col < 8 && row >= modules - 8) || col === 6 || row === 6
-          || (Math.abs(row - 22) <= 2 && Math.abs(col - 22) <= 2);
-        const center = x % cell >= 1 && x % cell <= 6 && y % cell >= 1 && y % cell <= 6;
-        if (!solid && !center) continue;
-        const i = (y * print.width + x) * 4;
-        const light = 0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2];
-        const dark = !outside && qrModules[row][col] === '1';
-        // Let both QR tones follow the local scene brightness so silhouettes carry through.
-        const ink = 23 + 0.50 * light;
-        const paper = 119 + 0.50 * light;
-        const shade = dark ? Math.min(1, ink / Math.max(1, light))
-          : Math.min(1, (255 - paper) / Math.max(1, 255 - light));
-        for (let channel = i; channel < i + 3; channel++) {
-          rgba[channel] = dark ? rgba[channel] * shade : 255 - (255 - rgba[channel]) * shade;
+    const size = (qrModules.length + margin * 2) * module;
+    const scale = canvas.width / 720;
+    const image = ctx.getImageData(x * scale, y * scale, size * scale, size * scale);
+    const cell = module * scale;
+    const sky = image.data.slice(0, 3);
+    for (let py = 0; py < image.height; py++) {
+      const row = qrModules[Math.floor(py / cell) - margin];
+      for (let px = 0; px < image.width; px++) {
+        const dark = row?.[Math.floor(px / cell) - margin] === '1';
+        const i = (py * image.width + px) * 4;
+        for (let c = 0; c < 3; c++) {
+          const tone = sky[c] * 0.84 + image.data[i + c] * 0.16;
+          image.data[i + c] = tone * (dark ? 0.60 : 1);
         }
       }
     }
-    brush.putImageData(image, 0, 0);
-    return print;
+    ctx.putImageData(image, x * scale, y * scale);
   }
 
   const ctx = canvas.getContext('2d');
@@ -262,6 +286,7 @@
 
     landscape ??= makeLandscape(scene, random);
     ctx.drawImage(landscape, 56, 80, 320, 320);
+    blendQR(ctx, 222, 86);
     drawLogo(ctx, 408, 64);
 
     ctx.fillStyle = paper;
