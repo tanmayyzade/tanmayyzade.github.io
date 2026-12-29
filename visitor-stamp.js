@@ -95,7 +95,7 @@
     }
   }
 
-  function drawLandscape(ctx, scene, random) {
+  function makeLandscape(scene, random) {
     // 64-square print plate. Integer scanlines keep every contour pixel-sharp.
     const plate = document.createElement('canvas');
     plate.width = plate.height = 64;
@@ -164,8 +164,7 @@
       oval(31,48,14,2,jade); rect(14,49,34,3,'#a75744'); rect(17,52,28,5,'#804637');
       rect(19,57,4,2,bark); rect(39,57,4,2,bark);
     }
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(plate, 56, 64, 320, 320);
+    return encodeLandscape(plate);
   }
 
   function makeGrain(ctx) {
@@ -191,24 +190,47 @@
     });
   }
 
-  function drawQR(ctx, x, y, paper) {
-    const moduleSize = 4;
-    const quietZone = 4 * moduleSize;
-    const size = qrModules.length * moduleSize + 2 * quietZone;
-    ctx.fillStyle = paper;
-    ctx.fillRect(x, y, size, size);
-    ctx.fillStyle = '#18171b';
-    qrModules.forEach((row, j) => {
-      for (let i = 0; i < row.length; i++) {
-        if (row[i] === '1') {
-          ctx.fillRect(x + quietZone + i * moduleSize, y + quietZone + j * moduleSize, moduleSize, moduleSize);
+  function encodeLandscape(plate) {
+    // Preserve the scene's outlines between module centers. Finders, timing
+    // lines and the alignment mark need their full geometry for recognition.
+    const margin = 4;
+    const cell = 8;
+    const modules = qrModules.length;
+    const print = document.createElement('canvas');
+    print.width = print.height = (modules + 2 * margin) * cell;
+    const brush = print.getContext('2d');
+    brush.imageSmoothingEnabled = false;
+    brush.drawImage(plate, 0, 0, print.width, print.height);
+    const image = brush.getImageData(0, 0, print.width, print.height);
+    const rgba = image.data;
+    for (let y = 0; y < print.height; y++) {
+      const row = Math.floor(y / cell) - margin;
+      for (let x = 0; x < print.width; x++) {
+        const col = Math.floor(x / cell) - margin;
+        const outside = row < 0 || col < 0 || row >= modules || col >= modules;
+        const solid = outside || (row < 8 && (col < 8 || col >= modules - 8))
+          || (col < 8 && row >= modules - 8) || col === 6 || row === 6
+          || (Math.abs(row - 22) <= 2 && Math.abs(col - 22) <= 2);
+        const center = x % cell >= 1 && x % cell <= 6 && y % cell >= 1 && y % cell <= 6;
+        if (!solid && !center) continue;
+        const i = (y * print.width + x) * 4;
+        const light = 0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2];
+        const dark = !outside && qrModules[row][col] === '1';
+        // Move toward ink or paper only as far as needed for scanning.
+        const shade = dark ? Math.min(1, 79 / Math.max(1, light))
+          : Math.min(1, 61 / Math.max(1, 255 - light));
+        for (let channel = i; channel < i + 3; channel++) {
+          rgba[channel] = dark ? rgba[channel] * shade : 255 - (255 - rgba[channel]) * shade;
         }
       }
-    });
+    }
+    brush.putImageData(image, 0, 0);
+    return print;
   }
 
   const ctx = canvas.getContext('2d');
   const grain = makeGrain(ctx);
+  let landscape;
 
   function drawStamp() {
     let seed = Math.imul(number ^ 0x5bc8a4, 0x45d9f3b) >>> 0;
@@ -241,23 +263,21 @@
     ctx.fillStyle = grain;
     ctx.fillRect(32, 32, 656, 416);
 
-    drawLandscape(ctx, scene, random);
+    landscape ??= makeLandscape(scene, random);
+    ctx.drawImage(landscape, 56, 64, 320, 320);
     drawLogo(ctx, 408, 64);
-    drawQR(ctx, 460, 240, paper);
 
     ctx.fillStyle = paper;
     ctx.font = 'bold 16px monospace';
     ctx.fillText('VISITOR STAMP', 470, 94);
-    ctx.fillText(title, 56, 416);
-    ctx.textAlign = 'center';
-    ctx.fillText('SCAN TO VISIT', 534, 414);
-    ctx.textAlign = 'left';
+    ctx.fillText('SCAN THE ART TO VISIT', 56, 416);
+    ctx.fillText(title, 408, 380);
     ctx.font = 'bold 42px monospace';
-    ctx.fillText(serial, 406, 159, 252);
+    ctx.fillText(serial, 406, 249, 252);
     ctx.font = '500 21px system-ui, sans-serif';
-    ctx.fillText(name, 408, 192, 252);
+    ctx.fillText(name, 408, 284, 252);
     ctx.fillStyle = 'rgba(241, 237, 220, 0.45)';
-    ctx.fillRect(408, 216, 252, 1);
+    ctx.fillRect(408, 334, 252, 1);
 
     ctx.globalCompositeOperation = 'destination-out';
     ctx.fillStyle = '#000';
