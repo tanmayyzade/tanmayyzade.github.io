@@ -3,6 +3,51 @@
   const button = document.getElementById('make-stamp');
   const download = document.getElementById('save-stamp');
   const canvas = document.getElementById('visitor-stamp');
+  const nameField = document.getElementById('stamp-name');
+  const backgroundField = document.getElementById('stamp-background');
+  const scenes = [
+    { title: 'KYOTO TORII', colors: ['#894033', '#512b2c', '#192d29'] },
+    { title: 'CHERRY BLOSSOM', colors: ['#855161', '#503348', '#25223c'] },
+    { title: 'MOUNT FUJI', colors: ['#3d6c77', '#35496a', '#20243e'] },
+    { title: 'BONSAI', colors: ['#54613d', '#303e31', '#202b28'] }
+  ];
+  const logoPixels = [
+    '#0b7a53', '#5fc19f', '#0b3d7a',
+    '#5676d6', '#a8181a', '#a6686a',
+    '#0b4c7a', '#dfe623', '#a910a1'
+  ];
+  // Static QR for https://tanmayyzade.github.io/ (version 3, error correction M).
+  const qrModules = [
+    '11111110001011001001001111111',
+    '10000010110110111111101000001',
+    '10111010010101101010101011101',
+    '10111010011011110010001011101',
+    '10111010100100100111001011101',
+    '10000010011101000101101000001',
+    '11111110101010101010101111111',
+    '00000000010001101100100000000',
+    '10101010011100110100100010010',
+    '11101100101010110110111001001',
+    '01110111100111000000101110111',
+    '00010000110010010110100010010',
+    '01101110000110001101111001011',
+    '11000100001011011100001001001',
+    '10010010100000111110000001011',
+    '10100100000101101101100011010',
+    '11101111000100110110111001011',
+    '01011100100000110000101001101',
+    '10101111110101000100100110011',
+    '01110101110010010101100101010',
+    '10101111110110001100111110000',
+    '00000000101111011001100010111',
+    '11111110001000111011101011011',
+    '10000010001011101110100011011',
+    '10111010100100111100111110010',
+    '10111010011110110000000110100',
+    '10111010100111100100110111001',
+    '10000010000010101111111100010',
+    '11111110110000111111100111011'
+  ];
   const storageKey = 'tz.portfolio.japan-stamps-01';
   let number;
   let busy = false;
@@ -120,53 +165,135 @@
       rect(19,57,4,2,bark); rect(39,57,4,2,bark);
     }
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(plate, 60, 80, 320, 320);
-    return ['KYOTO TORII','CHERRY BLOSSOM','MOUNT FUJI','BONSAI'][scene];
+    ctx.drawImage(plate, 56, 64, 320, 320);
   }
 
-  function makeStamp() {
-    const ctx = canvas.getContext('2d');
+  function makeGrain(ctx) {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = 128;
+    const brush = tile.getContext('2d');
+    const pixels = brush.createImageData(tile.width, tile.height);
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      const tone = Math.random() < 0.5 ? 0 : 255;
+      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = tone;
+      pixels.data[i + 3] = Math.floor(Math.random() * 24);
+    }
+    brush.putImageData(pixels, 0, 0);
+    return ctx.createPattern(tile, 'repeat');
+  }
+
+  function drawLogo(ctx, x, y) {
+    ctx.fillStyle = '#101015';
+    ctx.fillRect(x, y, 48, 48);
+    logoPixels.forEach((color, i) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(x + 4 + (i % 3) * 14, y + 4 + Math.floor(i / 3) * 14, 12, 12);
+    });
+  }
+
+  function drawQR(ctx, x, y, paper) {
+    const moduleSize = 4;
+    const quietZone = 4 * moduleSize;
+    const size = qrModules.length * moduleSize + 2 * quietZone;
+    ctx.fillStyle = paper;
+    ctx.fillRect(x, y, size, size);
+    ctx.fillStyle = '#18171b';
+    qrModules.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] === '1') {
+          ctx.fillRect(x + quietZone + i * moduleSize, y + quietZone + j * moduleSize, moduleSize, moduleSize);
+        }
+      }
+    });
+  }
+
+  const ctx = canvas.getContext('2d');
+  const grain = makeGrain(ctx);
+
+  function drawStamp() {
     let seed = Math.imul(number ^ 0x5bc8a4, 0x45d9f3b) >>> 0;
     function random() {
       seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
       return seed / 4294967296;
     }
-    const scene = Math.floor(random() * 4);
-    const ink = '#141923';
+
+    const scene = Math.floor(random() * scenes.length);
+    const { title, colors } = scenes[scene];
     const paper = '#f1eddc';
     const serial = '#' + String(number).padStart(6, '0');
+    const name = nameField.value.trim();
+
+    ctx.setTransform(canvas.width / 720, 0, 0, canvas.height / 480, 0, 0);
     ctx.fillStyle = paper;
     ctx.fillRect(0, 0, 720, 480);
-    ctx.fillStyle = ink;
+
+    const gradient = ctx.createLinearGradient(32, 32, 688, 448);
+    gradient.addColorStop(0, colors[0]);
+    gradient.addColorStop(0.56, colors[1]);
+    gradient.addColorStop(1, colors[2]);
+    ctx.fillStyle = gradient;
     ctx.fillRect(32, 32, 656, 416);
-    const title = drawLandscape(ctx, scene, random);
+    if (backgroundField.value === 'dusk') {
+      ctx.fillStyle = 'rgba(9, 11, 23, 0.42)';
+      ctx.fillRect(32, 32, 656, 416);
+    }
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = grain;
+    ctx.fillRect(32, 32, 656, 416);
+
+    drawLandscape(ctx, scene, random);
+    drawLogo(ctx, 408, 64);
+    drawQR(ctx, 460, 240, paper);
+
     ctx.fillStyle = paper;
-    ctx.font = '20px monospace';
-    ctx.fillText('TANMAY ZADE', 398, 144);
-    ctx.fillRect(398, 164, 239, 2);
-    ctx.fillText('VISITOR STAMP', 398, 226);
-    ctx.font = 'bold 44px monospace';
-    ctx.fillText(serial, 394, 290, 250);
-    ctx.fillStyle = '#f4b8a6';
-    ctx.font = '18px monospace';
-    ctx.fillText(title, 398, 354);
+    ctx.font = 'bold 16px monospace';
+    ctx.fillText('VISITOR STAMP', 470, 94);
+    ctx.fillText(title, 56, 416);
+    ctx.textAlign = 'center';
+    ctx.fillText('SCAN TO VISIT', 534, 414);
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 42px monospace';
+    ctx.fillText(serial, 406, 159, 252);
+    ctx.font = '500 21px system-ui, sans-serif';
+    ctx.fillText(name, 408, 192, 252);
+    ctx.fillStyle = 'rgba(241, 237, 220, 0.45)';
+    ctx.fillRect(408, 216, 252, 1);
+
     ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = '#000';
     function perforation(x, y) {
       ctx.beginPath();
-      ctx.arc(x, y, 7, 0, Math.PI*2);
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
       ctx.fill();
     }
     for (let x = 12; x < 720; x += 24) { perforation(x, 0); perforation(x, 480); }
     for (let y = 12; y < 480; y += 24) { perforation(0, y); perforation(720, y); }
     ctx.globalCompositeOperation = 'source-over';
-    canvas.hidden = false;
-    download.href = canvas.toDataURL('image/png');
-    download.download = 'tanmay-zade-visitor-' + number + '.png';
-    download.hidden = false;
-    download.focus();
-    button.hidden = true;
+    canvas.setAttribute('aria-label', [title, 'visitor stamp ' + serial, name].filter(Boolean).join(', '));
   }
 
-  button.addEventListener('click', () => number ? makeStamp() : initialize());
+  button.addEventListener('click', () => {
+    if (!number) {
+      initialize();
+      return;
+    }
+    drawStamp();
+    canvas.hidden = false;
+    button.hidden = true;
+    download.hidden = false;
+    download.focus();
+  });
+  nameField.addEventListener('input', () => {
+    if (!canvas.hidden) drawStamp();
+  });
+  backgroundField.addEventListener('change', () => {
+    if (!canvas.hidden) drawStamp();
+  });
+  download.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.href = canvas.toDataURL('image/png');
+    link.download = 'visitor-stamp-' + number + '.png';
+    link.click();
+  });
   initialize();
 })();

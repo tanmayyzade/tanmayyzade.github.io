@@ -71,7 +71,12 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 .stamp-section h2{margin:0;font:700 clamp(26px,4vw,44px) 'Space Grotesk',sans-serif}
 .stamp-section p{color:#ccc;line-height:1.5}
 .stamp-section button,.stamp-section a{display:inline-block;padding:12px 18px;font:600 14px Inter,sans-serif;border:1px solid #39ff88;background:#39ff88;color:#09090c;cursor:pointer;text-decoration:none}
-.stamp-section canvas{width:min(100%,300px);height:auto}
+.stamp-controls{flex:1 1 295px;min-width:0}
+.stamp-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px;max-width:430px}
+.stamp-fields label{display:grid;gap:6px;color:#ddd;font:600 13px Inter,sans-serif}
+.stamp-fields input,.stamp-fields select{box-sizing:border-box;min-width:0;width:100%;padding:10px;border:1px solid #474750;background:#131317;color:#fff;font:inherit;color-scheme:dark}
+.stamp-fields :focus-visible,.stamp-section :is(button,a):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.stamp-section canvas{width:min(100%,460px);height:auto}
 #snow-toggle{background:#101012;color:white;border:1px solid #666;padding:9px 14px;font:inherit;cursor:pointer}
 #snow-toggle[aria-pressed=true]{color:#121212;background:#bceaff}
 #season-effects{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
@@ -337,13 +342,24 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 
 </main>
 <section class="stamp-section" aria-labelledby="stamp-title">
-  <div>
+  <div class="stamp-controls">
     <h2 id="stamp-title">Visitor stamp</h2>
     <p id="visitor-count" role="status">Checking your visitor number…</p>
+    <div class="stamp-fields">
+      <label for="stamp-name">Name (optional)
+        <input id="stamp-name" type="text" maxlength="32" autocomplete="off" placeholder="Your name">
+      </label>
+      <label for="stamp-background">Background
+        <select id="stamp-background">
+          <option value="scene">Scene colors</option>
+          <option value="dusk">Darker tones</option>
+        </select>
+      </label>
+    </div>
     <button type="button" id="make-stamp" disabled>Generate my stamp</button>
-    <a id="save-stamp" hidden>Download PNG ↓</a>
+    <button type="button" id="save-stamp" hidden>Download PNG ↓</button>
   </div>
-  <canvas id="visitor-stamp" width="720" height="480" hidden aria-label="Your numbered pixel-art visitor stamp"></canvas>
+  <canvas id="visitor-stamp" width="1440" height="960" hidden role="img" aria-label="Your numbered pixel-art visitor stamp"></canvas>
 </section>
 
 <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: #B4B4BC; padding: 8px 8px 0">
@@ -352,7 +368,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 </footer>
 </div>
 </div>
-<script src="visitor-stamp.js?v=japan-1f1d8e4"></script>
+<script src="visitor-stamp.js?v=personal-stamp-1"></script>
 
 <script>
 document.querySelectorAll('.pill').forEach(function(b){b.addEventListener('click',function(){
