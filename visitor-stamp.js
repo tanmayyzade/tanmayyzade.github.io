@@ -4,27 +4,6 @@
   const download = document.getElementById('save-stamp');
   const canvas = document.getElementById('visitor-stamp');
   const nameField = document.getElementById('stamp-name');
-  const shareName = document.getElementById('share-stamp-name');
-  const collector = 'https://br-noisy-smoke-bsqm35bn-activity.compute.c-7.ap-southeast-1.aws.neon.tech/';
-
-  function recordActivity(type) {
-    if (location.origin !== 'https://tanmayyzade.github.io') return;
-    const event = { id: crypto.randomUUID(), type, visitor: number ?? null };
-    if (type === 'stamp_download' && shareName.checked && nameField.value.trim()) {
-      event.name = nameField.value.trim();
-      event.shareName = true;
-    }
-    // The download works immediately even on a slow or blocked connection.
-    fetch(collector, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(event),
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-      keepalive: true
-    }).catch(() => {});
-  }
-
   const scenes = [
     { title: 'KYOTO TORII', colors: ['#894033', '#512b2c', '#192d29'] },
     { title: 'CHERRY BLOSSOM', colors: ['#855161', '#503348', '#25223c'] },
@@ -321,8 +300,6 @@
     download.focus();
   });
   nameField.addEventListener('input', () => {
-    shareName.checked = false;
-    shareName.parentElement.hidden = !nameField.value.trim();
     if (!canvas.hidden) drawStamp();
   });
   download.addEventListener('click', () => {
@@ -330,7 +307,6 @@
     link.href = canvas.toDataURL('image/png');
     link.download = 'visitor-stamp-' + number + '.png';
     link.click();
-    recordActivity('stamp_download');
   });
-  initialize().then(() => recordActivity('visit'));
+  initialize();
 })();
