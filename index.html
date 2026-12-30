@@ -15,7 +15,7 @@
 <style>
 body{margin:0;background:#000000}
 a{color:#FFFFFF}a:hover{color:#39FF88}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-template-areas:"hero hero gal gal" "hero hero stats stats" "exp exp tool soc" "exp exp cert rec" "gh gh gh gh" "res res off off" "cta cta cta cta"}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;grid-template-areas:"hero hero gal gal" "hero hero stats stats" "exp exp tool cert" "exp exp rec soc" "gh gh gh gh" "res res off off" "cta cta cta cta"}
 .glass{position:relative;overflow:hidden;box-sizing:border-box;background:rgba(6,6,8,.78);backdrop-filter:blur(18px) saturate(120%);-webkit-backdrop-filter:blur(18px) saturate(120%);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),4px 4px 0 rgba(30,73,226,.16);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,opacity .35s,filter .35s}
 .glass::before{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.04);pointer-events:none;z-index:1}
 .glass::after{content:"";position:absolute;left:calc(var(--mx, -100px) - 12px);top:calc(var(--my, -100px) - 12px);width:24px;height:24px;border:1px solid rgba(57,255,136,.75);box-shadow:4px 4px 0 rgba(30,73,226,.35);pointer-events:none;z-index:2;opacity:var(--tile-focus,0);transition:opacity .2s}
@@ -29,8 +29,8 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 .chip:hover{border-color:#39FF88;background:rgba(57,255,136,.06)}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ps2{grid-column:span 2}
 .role:focus-visible,.pill:focus-visible,a:focus-visible{outline:2px solid #39FF88;outline-offset:3px;border-radius:12px}
-@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "gal gal" "stats stats" "exp exp" "tool soc" "cert rec" "gh gh" "res res" "off off" "cta cta"}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "gal" "stats" "exp" "tool" "cert" "gh" "res" "rec" "off" "soc" "cta"}.pgrid{grid-template-columns:minmax(0,1fr)}.ps2{grid-column:span 1}}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "gal gal" "stats stats" "exp exp" "tool cert" "rec soc" "gh gh" "res res" "off off" "cta cta"}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "gal" "stats" "exp" "tool" "cert" "rec" "soc" "gh" "res" "off" "cta"}.pgrid{grid-template-columns:minmax(0,1fr)}.ps2{grid-column:span 1}}
 @media (prefers-reduced-motion:reduce){.blob{animation:none}.glass{transition:none}}
 .menu{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);color:#FFFFFF;cursor:pointer}
 .menu svg path{transition:transform .25s,opacity .25s;transform-origin:12px 12px}
@@ -67,9 +67,10 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 .pill.on{box-shadow:4px 4px 0 #1E49E2}
 .chip:hover{box-shadow:3px 3px 0 rgba(57,255,136,.4)}
 @media (prefers-reduced-motion:reduce){.spot{display:none}.glass::after{display:none}}
-.toolkit h3{margin:0 0 7px;font:600 12px Inter,sans-serif;color:#39ff88}
-.toolkit ul{display:flex;flex-wrap:wrap;gap:5px;padding:0;margin:0;list-style:none}
-.toolkit li{border:1px solid rgba(255,255,255,.16);padding:5px 8px;font-size:13px;line-height:1.3;max-width:100%;box-sizing:border-box}
+#socials .chip{padding:10px 8px;gap:4px}
+.toolkit h3{margin:0 0 5px;font:600 12px Inter,sans-serif;color:#39ff88}
+.toolkit ul{display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:0;list-style:none}
+.toolkit li{border:1px solid rgba(255,255,255,.16);padding:3px 6px;font-size:12px;line-height:1.3;max-width:100%;box-sizing:border-box}
 .stamp-section{border-block:1px solid #34343a;padding:16px 8px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 .stamp-controls{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .stamp-intro{margin-right:auto}
@@ -225,7 +226,7 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 </div>
 </section>
 
-<section class="glass toolkit" style="grid-area: tool; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 14px" data-cat="work">
+<section class="glass toolkit" style="grid-area: tool; padding: 20px; display: flex; flex-direction: column; gap: 10px" data-cat="work">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Toolkit</h2>
 <div>
   <h3>ServiceNow</h3>
@@ -253,17 +254,6 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 </div>
 </section>
 
-<section id="socials" class="glass" style="grid-area: soc; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Find me</h2>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<a class="chip" href="https://github.com/tanmayyzade"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/github.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain; background: #FFFFFF; border-radius: 50%">GitHub</span><span aria-hidden="true">↗</span></a>
-<a class="chip" href="https://www.linkedin.com/in/tanmay-zade-1493a8206/"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/linkedin.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain">LinkedIn</span><span aria-hidden="true">↗</span></a>
-<a class="chip" href="https://in.pinterest.com/tanmayyzade/"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/pinterest.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain">Pinterest</span><span aria-hidden="true">↗</span></a>
-<a class="chip" href="https://open.spotify.com/user/dirszh8vgkyj3285iu3tult2m"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/spotify.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain">Spotify</span><span aria-hidden="true">↗</span></a>
-<a class="chip" href="https://letterboxd.com/tanmayzade/" style="grid-column: 1 / -1"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/letterboxd.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain">Letterboxd</span><span aria-hidden="true">↗</span></a>
-</div>
-</section>
-
 <section class="glass" style="grid-area: cert; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px" data-cat="work">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Certified</h2>
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -286,6 +276,17 @@ a{color:#FFFFFF}a:hover{color:#39FF88}
 <li>EUREKA! finalist, E-Cell IIT Bombay</li>
 <li>Runner-up, E-Cell GCOEA</li>
 </ul>
+</section>
+
+<section id="socials" class="glass" style="grid-area: soc; border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Find me</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(122px, 45%)), 1fr)); gap: 8px">
+<a class="chip" href="https://github.com/tanmayyzade"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/github.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain; background: #FFFFFF; border-radius: 50%">GitHub</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://www.linkedin.com/in/tanmay-zade-1493a8206/"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/linkedin.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain">LinkedIn</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://in.pinterest.com/tanmayyzade/"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/pinterest.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain">Pinterest</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://open.spotify.com/user/dirszh8vgkyj3285iu3tult2m"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/spotify.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain">Spotify</span><span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://letterboxd.com/tanmayzade/" style="grid-column: 1 / -1"><span style="display: flex; align-items: center; gap: 10px"><img src="images/icons/letterboxd.png" alt="" width="22" height="22" style="display: block; width: 22px; height: 22px; object-fit: contain">Letterboxd</span><span aria-hidden="true">↗</span></a>
+</div>
 </section>
 
 <section id="projects" class="glass" style="grid-area: gh; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 18px" data-cat="projects">
